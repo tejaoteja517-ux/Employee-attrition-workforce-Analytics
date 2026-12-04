@@ -21,25 +21,59 @@ The project analyzes the IBM HR Analytics Employee Attrition dataset to:
 - Employees with frequent business travel are approximately **1.95 times** more likely to leave
 - Median monthly income: **$3,202** for leavers versus **$5,204** for stayers
 
+## Repository Structure
+
+```text
+Employee-Attrition-Workforce-Analytics-main/
+├── README.md
+├── plan.md
+├── scripts/
+│   ├── attrition_analysis.py
+│   └── attrition_model.py
+├── data/
+│   ├── WA_Fn-UseC_-HR-Employee-Attrition.csv
+│   └── hr_attrition_enriched.csv
+├── png/
+│   ├── 01_dept_attrition.png
+│   └── 02_model_evaluation.png
+└── dashboard/
+    ├── dashboard.html
+    └── echarts.min.js
+```
+
 ## Repository Files
 
 | File | Description |
 |---|---|
-| `WA_Fn-UseC_-HR-Employee-Attrition.csv` | Original IBM HR employee attrition dataset |
-| `attrition_analysis.py` | Data cleaning, statistical tests, and department attrition analysis |
-| `attrition_model.py` | Logistic regression training, evaluation, and employee risk scoring |
-| `hr_attrition_enriched.csv` | Employee data enriched with age bands, tenure bands, risk scores, and risk categories |
-| `dashboard.html` | Interactive workforce analytics dashboard |
-| `echarts.min.js` | Local Apache ECharts library used by the dashboard |
-| `01_dept_attrition.png` | Department-level attrition chart |
-| `02_model_evaluation.png` | Confusion matrix and ROC curve |
-| `Analysis.md` | Detailed project findings and methodology |
+| `data/WA_Fn-UseC_-HR-Employee-Attrition.csv` | Original IBM HR employee attrition dataset |
+| `scripts/attrition_analysis.py` | Data cleaning, statistical tests, and department attrition analysis |
+| `scripts/attrition_model.py` | Logistic regression training, evaluation, and employee risk scoring |
+| `data/hr_attrition_enriched.csv` | Employee data enriched with age bands, tenure bands, risk scores, and risk categories |
+| `dashboard/dashboard.html` | Interactive workforce analytics dashboard |
+| `dashboard/echarts.min.js` | Local Apache ECharts library used by the dashboard |
+| `png/01_dept_attrition.png` | Department-level attrition chart |
+| `png/02_model_evaluation.png` | Confusion matrix and ROC curve |
+| `plan.md` | Project implementation plan |
+| `png/dashboard_overview.png` | Running dashboard overview screenshot |
+| `png/dashboard_root_cause.png` | Running dashboard root cause analysis screenshot |
+| `png/dashboard_predictive_risk.png` | Running dashboard predictive risk screenshot |
+| `png/dashboard_retention_strategy.png` | Running dashboard retention strategy screenshot |
 
 ## Dashboard Preview
 
-![Department Attrition](01_dept_attrition.png)
+![Department Attrition](png/01_dept_attrition.png)
 
-![Model Evaluation](02_model_evaluation.png)
+![Model Evaluation](png/02_model_evaluation.png)
+
+## Running Dashboard Screenshots
+
+![Dashboard Overview](png/dashboard_overview.png)
+
+![Root Cause Analysis](png/dashboard_root_cause.png)
+
+![Predictive Risk](png/dashboard_predictive_risk.png)
+
+![Retention Strategy](png/dashboard_retention_strategy.png)
 
 ## Installation
 
@@ -54,23 +88,23 @@ python -m pip install pandas numpy matplotlib seaborn scipy scikit-learn
 From the project directory:
 
 ```powershell
-python attrition_analysis.py
-python attrition_model.py
+python scripts/attrition_analysis.py
+python scripts/attrition_model.py
 ```
 
-The analysis script generates `01_dept_attrition.png`. The model script generates `02_model_evaluation.png` and refreshes `hr_attrition_enriched.csv`.
+The analysis script generates `png/01_dept_attrition.png`. The model script generates `png/02_model_evaluation.png` and refreshes `data/hr_attrition_enriched.csv`.
 
 ## Run the Dashboard Locally
 
 ```powershell
-python -m http.server 8000
+python -m http.server 8000 --directory dashboard
 ```
 
 Open:
 
 - http://localhost:8000/dashboard.html
 
-You can also enable GitHub Pages for this repository and open the published `dashboard.html` page.
+You can also enable GitHub Pages for this repository and open the published `dashboard/dashboard.html` page.
 
 ## Methodology
 

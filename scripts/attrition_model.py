@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -7,8 +9,13 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import classification_report, confusion_matrix, roc_auc_score, roc_curve
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATA_PATH = PROJECT_ROOT / 'data' / 'WA_Fn-UseC_-HR-Employee-Attrition.csv'
+REPORT_PATH = PROJECT_ROOT / 'png' / '02_model_evaluation.png'
+ENRICHED_DATA_PATH = PROJECT_ROOT / 'data' / 'hr_attrition_enriched.csv'
+
 # 1. Load & Clean Data
-df = pd.read_csv('WA_Fn-UseC_-HR-Employee-Attrition.csv')
+df = pd.read_csv(DATA_PATH)
 cols_to_drop = ['EmployeeCount', 'Over18', 'StandardHours', 'EmployeeNumber']
 df_clean = df.drop(columns=cols_to_drop).copy()
 df_clean['Attrition_Flag'] = df_clean['Attrition'].map({'Yes': 1, 'No': 0})
@@ -75,8 +82,8 @@ axes[1].set_title('ROC Curve', fontweight='bold')
 axes[1].legend(loc='lower right')
 
 plt.tight_layout()
-plt.savefig('02_model_evaluation.png', dpi=300)
-print("Saved 02_model_evaluation.png successfully.")
+plt.savefig(REPORT_PATH, dpi=300)
+print(f"Saved {REPORT_PATH.name} successfully.")
 
 # 9. Score All Employees & Export Enriched CSV for Dashboard
 X_all_scaled = scaler.transform(X)
@@ -86,5 +93,5 @@ df_clean['Risk_Category'] = pd.cut(
     bins=[-1, 40, 70, 100],
     labels=['Low Risk (<40%)', 'Moderate Risk (40-70%)', 'High Risk (>70%)']
 )
-df_clean.to_csv('hr_attrition_enriched.csv', index=False)
-print("Exported hr_attrition_enriched.csv successfully.")
+df_clean.to_csv(ENRICHED_DATA_PATH, index=False)
+print(f"Exported {ENRICHED_DATA_PATH.name} successfully.")

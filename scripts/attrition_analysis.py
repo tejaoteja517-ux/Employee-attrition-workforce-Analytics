@@ -1,11 +1,17 @@
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 from scipy.stats import chi2_contingency, mannwhitneyu
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATA_PATH = PROJECT_ROOT / 'data' / 'WA_Fn-UseC_-HR-Employee-Attrition.csv'
+REPORT_PATH = PROJECT_ROOT / 'png' / '01_dept_attrition.png'
+
 # 1. Load & Clean Data
-df = pd.read_csv('WA_Fn-UseC_-HR-Employee-Attrition.csv')
+df = pd.read_csv(DATA_PATH)
 cols_to_drop = ['EmployeeCount', 'Over18', 'StandardHours', 'EmployeeNumber']
 df_clean = df.drop(columns=cols_to_drop).copy()
 df_clean['Attrition_Flag'] = df_clean['Attrition'].map({'Yes': 1, 'No': 0})
@@ -34,5 +40,5 @@ sns.barplot(x=dept_rate.index, y=dept_rate.values,
             hue=dept_rate.index, palette='Blues_r', legend=False)
 plt.title('Employee Attrition Rate (%) by Department', fontweight='bold')
 plt.ylabel('Attrition Rate (%)')
-plt.savefig('01_dept_attrition.png', dpi=300, bbox_inches='tight')
+plt.savefig(REPORT_PATH, dpi=300, bbox_inches='tight')
 print("Saved 01_dept_attrition.png successfully.")
